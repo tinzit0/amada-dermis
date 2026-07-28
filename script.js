@@ -28,3 +28,31 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// Animación de entrada inicial + Scroll (Intersection Observer)
+document.addEventListener("DOMContentLoaded", () => {
+  const observerOptions = {
+    root: null,
+    rootMargin: "0px",
+    threshold: 0.1 // Se activa en cuanto el 10% del elemento asoma
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal-visible");
+        observer.unobserve(entry.target); // Se anima una sola vez
+      }
+    });
+  }, observerOptions);
+
+  // Seleccionamos todos los bloques principales para animar
+  const elementsToAnimate = document.querySelectorAll(
+    ".hero-text, .hero-card, .section-header, .feature-card, .service-card, .promo-box-empty, .contact-info, .contact-map"
+  );
+
+  elementsToAnimate.forEach((el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+});
